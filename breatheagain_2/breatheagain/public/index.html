@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Youth, Breathe Again — Tickets</title>
+<meta name="description" content="Saturday 30 May 2026, YHub Center, USIU Road. A conversation on mental health, UEFA Finals watchparty, games, refreshments." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --navy-deep: #060f1d;
+  --navy-light: #12233f;
+  --navy-card: rgba(20, 35, 60, 0.55);
+  --gold: #c9a961;
+  --gold-bright: #d8bb74;
+  --gold-soft: rgba(201, 169, 97, 0.18);
+  --gold-line: rgba(201, 169, 97, 0.35);
+  --cream: #f0e6d2;
+  --cream-muted: rgba(240, 230, 210, 0.65);
+  --cream-faint: rgba(240, 230, 210, 0.4);
+  --ok: #6cc28a;
+  --err: #d97757;
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --sans: 'Outfit', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--navy);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(201, 169, 97, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(201, 169, 97, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0 18px;
+  border-bottom: 1px solid rgba(201, 169, 97, 0.12);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream-muted);
+}
+.topbar .brand-mark { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--gold); letter-spacing: 0; text-transform: none; }
+.topbar .center { flex: 1; text-align: center; }
+.topbar .right { color: var(--cream-faint); }
+.photo-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin: 28px 0 0;
+  height: 92px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.photo-strip .frame {
+  background: linear-gradient(135deg, rgba(201, 169, 97, 0.25), rgba(201, 169, 97, 0.05));
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+.photo-strip .frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 60%, rgba(240, 230, 210, 0.18) 0%, transparent 60%),
+    linear-gradient(180deg, transparent 0%, rgba(10, 22, 40, 0.7) 100%);
+}
+/* When real images are dropped in /public/hero/1.jpg ... 7.jpg, you can opt-in:
+   .photo-strip .frame:nth-child(1) { background-image: url(/hero/1.jpg); } etc. */
+.hero { text-align: center; padding: 56px 0 36px; }
+.hero .eyebrow { font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--gold); margin-bottom: 4px; }
+.hero h1 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(72px, 11vw, 132px);
+  line-height: 0.95;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+}
+.hero h1 .again { color: var(--gold); display: block; margin-top: -6px; }
+.hero .quote { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--cream-muted); margin-top: 22px; position: relative; display: inline-block; padding: 0 36px; }
+.hero .quote::before, .hero .quote::after { content: ""; position: absolute; top: 50%; width: 24px; height: 1px; background: var(--gold-line); }
+.hero .quote::before { left: 0; } .hero .quote::after { right: 0; }
+.hero .tag { margin-top: 14px; font-size: 11px; letter-spacing: 0.32em; color: var(--gold); text-transform: uppercase; }
+.hero .tag .dot { color: var(--cream-faint); margin: 0 10px; }
+.info { display: grid; grid-template-columns: 1fr 1px 1.1fr; gap: 32px; padding: 28px 0; margin: 16px 0 8px; border-top: 1px solid rgba(201, 169, 97, 0.12); border-bottom: 1px solid rgba(201, 169, 97, 0.12); }
+.info .divider { background: rgba(201, 169, 97, 0.12); }
+.info .row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; font-size: 15px; color: var(--cream); }
+.info .row:last-child { margin-bottom: 0; }
+.info .icon { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
+.info .right h3 { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 20px; margin-bottom: 12px; font-weight: 500; }
+.info .right h3 .small-caps { text-transform: uppercase; font-size: 13px; letter-spacing: 0.2em; font-style: normal; }
+.info .right .features { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; color: var(--cream); font-size: 15px; }
+.info .right .features span::before { content: "•"; color: var(--gold); margin-right: 10px; }
+.section-head { text-align: center; margin: 56px 0 28px; }
+.section-head .label { display: inline-block; font-size: 12px; letter-spacing: 0.32em; color: var(--cream); text-transform: uppercase; position: relative; padding: 0 26px; }
+.section-head .label::before, .section-head .label::after { content: ""; position: absolute; top: 50%; width: 18px; height: 1px; background: var(--gold-line); }
+.section-head .label::before { left: 0; } .section-head .label::after { right: 0; }
+.section-head .sub { margin-top: 10px; color: var(--cream-muted); font-size: 14px; }
+.tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.tier { background: var(--navy-card); border: 1px solid var(--gold-line); border-radius: 4px; padding: 28px 20px 24px; text-align: center; transition: all 0.3s ease; position: relative; backdrop-filter: blur(8px); cursor: pointer; }
+.tier::before { content: ""; position: absolute; inset: 0; border-radius: 4px; background: linear-gradient(180deg, rgba(201, 169, 97, 0.08) 0%, transparent 60%); pointer-events: none; }
+.tier:hover, .tier.active { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 18px 40px -20px rgba(201, 169, 97, 0.4); }
+.tier.active::after { content: "Selected"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--navy-deep); font-size: 10px; letter-spacing: 0.2em; padding: 3px 12px; border-radius: 2px; text-transform: uppercase; font-weight: 500; }
+.tier .icon-wrap { color: var(--gold); margin-bottom: 14px; display: flex; justify-content: center; }
+.tier .icon-wrap svg { width: 32px; height: 32px; }
+.tier h4 { font-size: 13px; letter-spacing: 0.24em; color: var(--cream); text-transform: uppercase; font-weight: 500; margin-bottom: 12px; }
+.tier .price { font-family: var(--serif); font-size: 42px; color: var(--cream); font-weight: 500; line-height: 1; }
+.tier .price .unit { font-size: 13px; letter-spacing: 0.2em; color: var(--gold); margin-left: 4px; text-transform: uppercase; font-family: var(--sans); font-weight: 400; }
+.tier .desc { color: var(--cream-muted); font-size: 13px; margin: 14px 0 20px; min-height: 36px; }
+.tier .select-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 10px 22px; font-size: 11px; letter-spacing: 0.28em; cursor: pointer; text-transform: uppercase; font-family: var(--sans); font-weight: 500; border-radius: 2px; transition: all 0.2s ease; width: 100%; }
+.tier:hover .select-btn, .tier.active .select-btn { background: var(--gold); color: var(--navy-deep); }
+.sponsor-input { display: none; margin-top: 12px; }
+.tier.active .sponsor-input { display: block; }
+.sponsor-input input { width: 100%; background: var(--navy-deep); border: 1px solid var(--gold-line); color: var(--cream); padding: 8px 10px; font-family: var(--sans); font-size: 14px; text-align: center; border-radius: 2px; }
+.sponsor-input input:focus { outline: none; border-color: var(--gold); }
+.secure-note { text-align: center; color: var(--cream-faint); font-size: 12px; margin: 22px 0 0; letter-spacing: 0.08em; }
+.secure-note .lock { color: var(--gold); margin-right: 6px; }
+.checkout-grid { display: grid; grid-template-columns: 1fr 1.1fr 0.9fr; gap: 18px; margin-top: 36px; }
+.panel { background: var(--navy-card); border: 1px solid var(--gold-line); border-radius: 4px; padding: 22px; backdrop-filter: blur(8px); }
+.panel h3 { font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; font-weight: 500; }
+.support-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(201, 169, 97, 0.08); }
+.support-row:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.support-row .ico { width: 36px; height: 36px; border-radius: 50%; background: var(--gold-soft); display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0; }
+.support-row .ico svg { width: 18px; height: 18px; }
+.support-row .meta { flex: 1; }
+.support-row .meta .t { font-size: 13px; letter-spacing: 0.18em; color: var(--cream); text-transform: uppercase; margin-bottom: 2px; font-weight: 500; }
+.support-row .meta .d { font-size: 13px; color: var(--cream-muted); }
+.support-row .choose-btn { background: transparent; border: 1px solid var(--gold-line); color: var(--gold); padding: 7px 14px; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; cursor: pointer; font-family: var(--sans); border-radius: 2px; transition: all 0.2s; }
+.support-row .choose-btn:hover { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); }
+.pay-label { font-size: 13px; color: var(--cream); margin-bottom: 8px; }
+.method-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.method-btn { background: var(--navy-deep); border: 1px solid var(--gold-line); color: var(--cream); padding: 12px; cursor: pointer; font-family: var(--sans); font-size: 13px; letter-spacing: 0.08em; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 2px; transition: all 0.2s; }
+.method-btn.active { border-color: var(--gold); background: rgba(201, 169, 97, 0.08); color: var(--gold); }
+.method-btn svg { width: 18px; height: 18px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; color: var(--cream); margin-bottom: 6px; }
+.field input { width: 100%; background: var(--navy-deep); border: 1px solid var(--gold-line); color: var(--cream); padding: 12px 14px; font-family: var(--sans); font-size: 14px; border-radius: 2px; transition: all 0.2s; }
+.field input:focus { outline: none; border-color: var(--gold); }
+.field input::placeholder { color: var(--cream-faint); }
+.pay-btn { width: 100%; background: var(--gold); border: none; color: var(--navy-deep); padding: 14px; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; cursor: pointer; font-family: var(--sans); font-weight: 600; border-radius: 2px; transition: all 0.2s; margin-top: 6px; }
+.pay-btn:hover { background: var(--gold-bright); transform: translateY(-1px); }
+.pay-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.pay-secure { text-align: center; color: var(--cream-faint); font-size: 11px; margin-top: 10px; }
+.pay-secure .lock { color: var(--gold); margin-right: 4px; }
+.summary-row { display: flex; justify-content: space-between; padding: 12px 0; color: var(--cream); font-size: 14px; border-bottom: 1px solid rgba(201, 169, 97, 0.08); }
+.summary-row .label { color: var(--cream-muted); font-size: 12px; letter-spacing: 0.06em; }
+.summary-row.head { color: var(--cream-faint); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding-top: 0; }
+.summary-row.total { border-bottom: 0; padding-top: 16px; font-family: var(--serif); font-size: 18px; color: var(--gold); }
+.summary-row.total .label { color: var(--cream); font-family: var(--sans); font-size: 13px; letter-spacing: 0.06em; }
+.partners { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 16px 0 40px; }
+.partner { background: var(--cream); aspect-ratio: 1.8 / 1; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--navy-deep); padding: 12px; text-align: center; line-height: 1.15; overflow: hidden; }
+.partner img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.footer-cta { margin: 40px 0 24px; padding: 22px 28px; border: 1px solid var(--gold-line); border-radius: 4px; display: flex; justify-content: space-between; align-items: center; gap: 24px; background: var(--navy-card); }
+.footer-cta .left { display: flex; gap: 16px; align-items: center; color: var(--cream); font-size: 14px; }
+.footer-cta .left .leaf { width: 28px; height: 28px; color: var(--gold); flex-shrink: 0; }
+.footer-cta .left b { color: var(--gold); font-weight: 500; }
+.footer-cta .right { display: flex; gap: 10px; align-items: center; color: var(--cream); font-size: 14px; }
+.footer-cta .wa { width: 32px; height: 32px; color: #25d366; cursor: pointer; }
+.stamp { text-align: center; color: var(--cream-faint); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; margin: 0 0 28px; }
+
+/* Modals */
+.modal-bg { position: fixed; inset: 0; background: rgba(6, 15, 29, 0.85); backdrop-filter: blur(8px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; }
+.modal-bg.open { display: flex; }
+.modal { background: var(--navy); border: 1px solid var(--gold-line); border-radius: 6px; max-width: 520px; width: 100%; padding: 36px; position: relative; animation: pop 0.3s ease; }
+@keyframes pop { from { opacity: 0; transform: scale(0.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modal .close-x { position: absolute; top: 14px; right: 14px; background: transparent; border: 0; color: var(--cream-muted); font-size: 22px; cursor: pointer; width: 32px; height: 32px; line-height: 1; }
+.modal h2 { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 32px; text-align: center; margin-bottom: 8px; font-weight: 500; }
+.modal .sub { text-align: center; color: var(--cream-muted); margin-bottom: 24px; font-size: 14px; }
+.stk-wait { text-align: center; padding: 20px 0; }
+.pulse { width: 76px; height: 76px; margin: 0 auto 22px; border-radius: 50%; background: var(--gold-soft); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 97, 0.5); } 50% { box-shadow: 0 0 0 18px rgba(201, 169, 97, 0); } }
+.pulse svg { width: 38px; height: 38px; }
+.stk-wait .phone { font-family: var(--serif); font-size: 24px; color: var(--cream); margin: 6px 0; }
+.stk-wait .hint { color: var(--cream-muted); font-size: 13px; margin-top: 16px; line-height: 1.6; }
+.stk-wait .hint b { color: var(--gold); font-weight: 500; }
+.stk-cancel { background: transparent; border: 1px solid var(--gold-line); color: var(--cream-muted); padding: 10px 22px; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; cursor: pointer; font-family: var(--sans); border-radius: 2px; margin-top: 22px; }
+
+/* E-ticket */
+.eticket { background: linear-gradient(160deg, var(--navy-light), var(--navy-deep)); border: 1px solid var(--gold); border-radius: 6px; padding: 28px; margin: 20px 0; position: relative; }
+.eticket::before, .eticket::after { content: ""; position: absolute; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); top: 50%; transform: translateY(-50%); }
+.eticket::before { left: -13px; } .eticket::after { right: -13px; }
+.eticket .header { text-align: center; border-bottom: 1px dashed var(--gold-line); padding-bottom: 18px; margin-bottom: 18px; }
+.eticket .header .title { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 28px; line-height: 1; }
+.eticket .header .sub { font-size: 10px; letter-spacing: 0.32em; color: var(--cream-faint); text-transform: uppercase; margin-top: 8px; }
+.eticket .details .row { margin-bottom: 10px; }
+.eticket .details .row:last-child { margin-bottom: 0; }
+.eticket .details .k { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cream-faint); margin-bottom: 2px; }
+.eticket .details .v { color: var(--cream); font-size: 14px; }
+.eticket .details .v.tier { color: var(--gold); font-family: var(--serif); font-size: 18px; }
+.eticket .id-strip { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--gold-line); text-align: center; font-family: 'Courier New', monospace; font-size: 12px; color: var(--cream-muted); letter-spacing: 0.16em; }
+.eticket-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.eticket-actions button { padding: 12px; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; cursor: pointer; font-family: var(--sans); border-radius: 2px; border: 1px solid var(--gold); transition: all 0.2s; }
+.eticket-actions .primary { background: var(--gold); color: var(--navy-deep); font-weight: 600; }
+.eticket-actions .primary:hover { background: var(--gold-bright); }
+.eticket-actions .ghost { background: transparent; color: var(--gold); }
+.eticket-actions .ghost:hover { background: var(--gold-soft); }
+
+/* Toast */
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--navy-deep); border: 1px solid var(--gold); color: var(--cream); padding: 14px 26px; border-radius: 4px; font-size: 13px; opacity: 0; transition: all 0.3s; z-index: 300; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.err { border-color: var(--err); }
+.toast.ok { border-color: var(--ok); }
+
+/* Responsive */
+@media (max-width: 880px) {
+  .tiers { grid-template-columns: 1fr 1fr; }
+  .checkout-grid { grid-template-columns: 1fr; }
+  .partners { grid-template-columns: repeat(2, 1fr); }
+  .info { grid-template-columns: 1fr; }
+  .info .divider { display: none; }
+  .photo-strip { grid-template-columns: repeat(4, 1fr); height: 70px; }
+  .photo-strip .frame:nth-child(n+5) { display: none; }
+  .footer-cta { flex-direction: column; text-align: center; }
+}
+@media (max-width: 500px) {
+  .tiers { grid-template-columns: 1fr; }
+  .partners { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 64px; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="mainView">
+<div class="container">
+
+  <div class="topbar">
+    <div class="brand-mark">FT</div>
+    <div class="center">YHUB Network Presents</div>
+    <div class="right">Events by TUU × YHUB Network</div>
+  </div>
+
+  <div class="photo-strip" aria-hidden="true" id="photoStrip">
+    <div class="frame"></div><div class="frame"></div><div class="frame"></div>
+    <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">Youth,</div>
+    <h1>Breathe<span class="again">again.</span></h1>
+    <div class="quote">"You were never created to suffocate in silence."</div>
+    <div class="tag">More than a gathering <span class="dot">•</span> A return to breath</div>
+  </div>
+
+  <div class="info">
+    <div class="left">
+      <div class="row">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Saturday, 30 May 2026
+      </div>
+      <div class="row">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        1:00 PM – 9:00 PM
+      </div>
+      <div class="row">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        YHub Center, USIU Road
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="right">
+      <h3><span class="small-caps">A conversation on</span> Mental Health</h3>
+      <div class="features">
+        <span>UEFA Finals Watchparty</span>
+        <span>Games</span>
+        <span>Refreshments</span>
+        <span>Good Company</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="label">Choose your ticket</div>
+    <div class="sub">Select the option that works for you</div>
+  </div>
+
+  <div class="tiers" id="tiers">
+    <div class="tier active" data-tier="general" data-amount="100" data-fixed="true">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7l9-4 9 4-9 4-9-4z M3 7v10l9 4 9-4V7"/></svg>
+      </div>
+      <h4>General Entry</h4>
+      <div class="price">100<span class="unit">Bob</span></div>
+      <div class="desc">Access to all activities,<br/>refreshments &amp; watchparty</div>
+      <button class="select-btn">Select</button>
+    </div>
+
+    <div class="tier" data-tier="supporter" data-amount="250" data-fixed="true">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <h4>Supporter</h4>
+      <div class="price">250<span class="unit">Bob</span></div>
+      <div class="desc">Support the cause and<br/>enjoy full event access</div>
+      <button class="select-btn">Select</button>
+    </div>
+
+    <div class="tier" data-tier="champion" data-amount="500" data-fixed="true">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+      </div>
+      <h4>Champion</h4>
+      <div class="price">500<span class="unit">Bob</span></div>
+      <div class="desc">Be part of the impact.<br/>Your support goes further.</div>
+      <button class="select-btn">Select</button>
+    </div>
+
+    <div class="tier" data-tier="sponsor" data-amount="1000" data-fixed="false">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 16L3 8l5.5 5L12 4l3.5 9L21 8l-2 8H5z M5 19h14"/></svg>
+      </div>
+      <h4>Sponsor</h4>
+      <div class="price">1,000+<span class="unit">Bob</span></div>
+      <div class="desc">Partner with us and<br/>change more lives.</div>
+      <div class="sponsor-input">
+        <input type="number" min="1000" step="100" placeholder="Enter amount (min 1,000)" value="1000" />
+      </div>
+      <button class="select-btn" style="margin-top:10px">Select</button>
+    </div>
+  </div>
+
+  <div class="secure-note"><span class="lock">🔒</span> Secure payments powered by M-PESA</div>
+
+  <div class="checkout-grid">
+
+    <div class="panel">
+      <h3>Other Ways to Support</h3>
+      <div class="support-row" data-support="youth">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 22a8 8 0 0 1 16 0"/></svg></div>
+        <div class="meta">
+          <div class="t">Sponsor a Youth</div>
+          <div class="d">Pay for a youth to attend</div>
+        </div>
+        <button class="choose-btn">Choose</button>
+      </div>
+      <div class="support-row" data-support="donate">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="meta">
+          <div class="t">Donate</div>
+          <div class="d">Give any amount to support mental health &amp; healing</div>
+        </div>
+        <button class="choose-btn">Choose</button>
+      </div>
+      <div class="support-row" data-support="corp">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+        <div class="meta">
+          <div class="t">Corporate Sponsorship</div>
+          <div class="d">Partner with us for greater impact</div>
+        </div>
+        <button class="choose-btn">Choose</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Complete Your Payment</h3>
+      <div class="pay-label">Payment Method</div>
+      <div class="method-toggle">
+        <button class="method-btn active" data-method="mpesa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          M-PESA
+        </button>
+        <button class="method-btn" data-method="card" disabled style="opacity:0.4;cursor:not-allowed;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          Card (coming soon)
+        </button>
+      </div>
+
+      <div id="payFields">
+        <div class="field">
+          <label>Full name</label>
+          <input type="text" id="nameInput" placeholder="Your full name" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label>M-PESA Phone Number</label>
+          <input type="tel" id="phoneInput" placeholder="07XX XXX XXX" autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label>Email (for ticket delivery)</label>
+          <input type="email" id="emailInput" placeholder="you@email.com" autocomplete="email" />
+        </div>
+      </div>
+
+      <button class="pay-btn" id="payBtn">Pay Now – 100 Bob</button>
+      <div class="pay-secure"><span class="lock">🔒</span>Your payment is 100% secure</div>
+    </div>
+
+    <div class="panel">
+      <h3>Order Summary</h3>
+      <div class="summary-row head">
+        <span>Item</span><span>Amount</span>
+      </div>
+      <div class="summary-row">
+        <span id="sumItem">General Entry</span>
+        <span id="sumAmt">100 Bob</span>
+      </div>
+      <div class="summary-row total">
+        <span class="label">Total</span>
+        <span id="sumTotal">100 Bob</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="label">In Partnership With</div>
+  </div>
+  <div class="partners">
+    <!-- Drop real logo files into /public/logos/ and replace these placeholders -->
+    <div class="partner"><img src="/logos/et.png" alt="E&T" onerror="this.parentNode.innerHTML='E&amp;T<br/><span style=\'font-size:11px\'>Empowerment &amp;<br/>Transformation</span>'"/></div>
+    <div class="partner"><img src="/logos/yhub.png" alt="YHub" onerror="this.parentNode.innerHTML='YHub<br/><span style=\'font-size:10px\'>Connect • Create • Compel</span>'"/></div>
+    <div class="partner"><img src="/logos/nawiri.png" alt="Nawiri" onerror="this.parentNode.innerHTML='Nawiri<br/><span style=\'font-size:11px\'>Compassion in Action</span>'"/></div>
+    <div class="partner"><img src="/logos/finding-me-more.png" alt="Finding Me More" onerror="this.parentNode.innerHTML='Finding Me<br/>More<br/><span style=\'font-size:10px\'>Community</span>'"/></div>
+    <div class="partner"><img src="/logos/scala.png" alt="Scala" onerror="this.parentNode.innerHTML='Scala<br/><span style=\'font-size:10px\'>scala.co.ke</span>'"/></div>
+  </div>
+
+  <div class="footer-cta">
+    <div class="left">
+      <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2C7 6 4 10 4 14a8 8 0 0 0 16 0c0-4-3-8-8-12z"/></svg>
+      <div>Together, we remind a generation that<br/>they are not alone. They can <b>Breathe Again</b>.</div>
+    </div>
+    <div class="right">
+      Need help? Chat with us on WhatsApp
+      <a href="https://wa.me/254700000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg class="wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-1.5-.7-2.4-1.3-3.4-3-.3-.5.3-.5.7-1.5.1-.2.1-.4 0-.5l-.8-2c-.2-.5-.5-.4-.7-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.5s1 2.9 1.2 3c.1.2 2 3 4.8 4.2 1.8.7 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.4 5.3L2 22l4.8-1.3C8.3 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="stamp">Curated with care • Nairobi • MMXXVI</div>
+
+</div>
+</div>
+
+<!-- ============== MODALS ============== -->
+<div class="modal-bg" id="stkModal">
+  <div class="modal">
+    <h2>Check your phone.</h2>
+    <div class="sub">An M-PESA prompt has been sent to your device.</div>
+    <div class="stk-wait">
+      <div class="pulse">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+      </div>
+      <div class="phone" id="stkPhone">07XX XXX XXX</div>
+      <div class="hint">Enter your <b>M-PESA PIN</b> on the prompt to authorise payment of <b id="stkAmount">100 Bob</b>.<br/>Don't close this window — we're waiting for confirmation.</div>
+      <div class="hint" style="margin-top:10px;color:rgba(240,230,210,0.4);font-size:11px;" id="stkCounter">Waiting… 0s</div>
+      <button class="stk-cancel" onclick="cancelPayment()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="successModal">
+  <div class="modal">
+    <button class="close-x" onclick="closeModal('successModal')">×</button>
+    <h2>You're in.</h2>
+    <div class="sub">Your spot is reserved. We've also emailed your ticket.</div>
+    <div class="eticket" id="eticketRender"></div>
+    <div class="eticket-actions">
+      <button class="primary" onclick="viewTicketOnline()">View Ticket Online</button>
+      <button class="ghost" onclick="closeModal('successModal')">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="donateModal">
+  <div class="modal">
+    <button class="close-x" onclick="closeModal('donateModal')">×</button>
+    <h2 id="donateTitle">Donate</h2>
+    <div class="sub" id="donateSub">Give any amount to support mental health &amp; healing</div>
+    <div class="field">
+      <label>Your name</label>
+      <input type="text" id="dName" placeholder="Your full name" />
+    </div>
+    <div class="field">
+      <label>Phone number (M-PESA)</label>
+      <input type="tel" id="dPhone" placeholder="07XX XXX XXX" />
+    </div>
+    <div class="field">
+      <label>Email (optional, for receipt)</label>
+      <input type="email" id="dEmail" placeholder="you@email.com" />
+    </div>
+    <div class="field">
+      <label>Amount (Bob)</label>
+      <input type="number" id="dAmount" min="50" step="50" value="500" />
+    </div>
+    <button class="pay-btn" onclick="donateSubmit()">Send M-PESA Prompt</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============== STATE ==============
+const state = {
+  tier: 'general',
+  amount: 100,
+  tierName: 'General Entry',
+  supportType: null,
+  pendingTicketId: null,
+  pollInterval: null,
+  pollStartedAt: null,
+};
+
+const TIER_NAMES = {
+  general: 'General Entry', supporter: 'Supporter', champion: 'Champion', sponsor: 'Sponsor',
+  youth: 'Sponsor a Youth', donate: 'Donation', corp: 'Corporate Sponsorship'
+};
+
+// ============== TIER SELECTION ==============
+const tiers = document.querySelectorAll('.tier');
+tiers.forEach(t => {
+  t.addEventListener('click', (e) => {
+    if (e.target.tagName === 'INPUT') return;
+    tiers.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    state.tier = t.dataset.tier;
+    state.tierName = TIER_NAMES[state.tier];
+    state.supportType = null;
+    if (t.dataset.fixed === 'true') {
+      state.amount = parseInt(t.dataset.amount, 10);
+    } else {
+      const input = t.querySelector('.sponsor-input');
+      if (input) input.classList.add('show');
+      const amt = parseInt(t.querySelector('input').value, 10) || 1000;
+      state.amount = Math.max(1000, amt);
+    }
+    refreshSummary();
+  });
+});
+
+const sponsorAmtInput = document.querySelector('.tier[data-tier="sponsor"] input');
+sponsorAmtInput.addEventListener('input', (e) => {
+  if (state.tier !== 'sponsor') return;
+  const v = parseInt(e.target.value, 10);
+  state.amount = isNaN(v) ? 1000 : Math.max(1000, v);
+  refreshSummary();
+});
+
+function refreshSummary() {
+  document.getElementById('sumItem').textContent = state.tierName;
+  document.getElementById('sumAmt').textContent = `${state.amount.toLocaleString()} Bob`;
+  document.getElementById('sumTotal').textContent = `${state.amount.toLocaleString()} Bob`;
+  document.getElementById('payBtn').textContent = `Pay Now – ${state.amount.toLocaleString()} Bob`;
+}
+refreshSummary();
+
+// ============== SUPPORT ROWS ==============
+document.querySelectorAll('.support-row').forEach(row => {
+  row.querySelector('.choose-btn').addEventListener('click', () => {
+    const type = row.dataset.support;
+    state.supportType = type;
+    state.tier = type;
+    state.tierName = TIER_NAMES[type];
+    const labels = {
+      youth: { title: 'Sponsor a Youth', sub: 'Pay for a youth to attend the event' },
+      donate: { title: 'Donate', sub: 'Give any amount to support mental health & healing' },
+      corp: { title: 'Corporate Sponsorship', sub: 'Partner with us for greater impact' }
+    };
+    document.getElementById('donateTitle').textContent = labels[type].title;
+    document.getElementById('donateSub').textContent = labels[type].sub;
+    document.getElementById('dAmount').value = type === 'corp' ? 5000 : 500;
+    openModal('donateModal');
+  });
+});
+
+// ============== PAY BUTTON ==============
+document.getElementById('payBtn').addEventListener('click', () => {
+  const name = document.getElementById('nameInput').value.trim();
+  const phone = document.getElementById('phoneInput').value.trim();
+  const email = document.getElementById('emailInput').value.trim();
+
+  if (!name) return toast('Please enter your full name', 'err');
+  if (!isValidKenyanPhone(phone)) return toast('Enter a valid Kenyan phone number (07XX or 01XX)', 'err');
+  if (!email || !email.includes('@')) return toast('Enter a valid email for ticket delivery', 'err');
+
+  startPayment({ name, phone, email, amount: state.amount, tier: state.tier });
+});
+
+function donateSubmit() {
+  const name = document.getElementById('dName').value.trim();
+  const phone = document.getElementById('dPhone').value.trim();
+  const email = document.getElementById('dEmail').value.trim();
+  const amount = parseInt(document.getElementById('dAmount').value, 10);
+
+  if (!name) return toast('Please enter your name', 'err');
+  if (!isValidKenyanPhone(phone)) return toast('Enter a valid Kenyan phone number', 'err');
+  if (!amount || amount < 50) return toast('Minimum amount is 50 Bob', 'err');
+
+  closeModal('donateModal');
+  startPayment({ name, phone, email, amount, tier: state.tier });
+}
+
+function isValidKenyanPhone(p) {
+  const clean = p.replace(/\s|-/g, '');
+  return /^(?:\+254|254|0)?(7|1)\d{8}$/.test(clean);
+}
+
+// ============== PAYMENT FLOW (REAL API) ==============
+async function startPayment({ name, phone, email, amount, tier }) {
+  document.getElementById('stkPhone').textContent = phone;
+  document.getElementById('stkAmount').textContent = `${amount.toLocaleString()} Bob`;
+  openModal('stkModal');
+
+  try {
+    const res = await fetch('/api/initiate-payment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, phone, email, amount, tier, method: 'mpesa' }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      closeModal('stkModal');
+      return toast(data.error || 'Payment could not be initiated', 'err');
+    }
+    state.pendingTicketId = data.ticketId;
+    startPolling();
+  } catch (e) {
+    closeModal('stkModal');
+    toast('Network error. Please try again.', 'err');
+  }
+}
+
+function startPolling() {
+  state.pollStartedAt = Date.now();
+  if (state.pollInterval) clearInterval(state.pollInterval);
+  updateCounter();
+  state.pollInterval = setInterval(async () => {
+    updateCounter();
+    const elapsed = (Date.now() - state.pollStartedAt) / 1000;
+
+    // Safaricom gives 60s for the PIN; we allow up to 100s for the callback to land
+    if (elapsed > 100) {
+      stopPolling();
+      closeModal('stkModal');
+      return toast('Payment timed out. If you completed it, check your email or visit your ticket link.', 'err');
+    }
+
+    try {
+      const r = await fetch(`/api/payment-status/${state.pendingTicketId}`);
+      if (!r.ok) return;
+      const data = await r.json();
+      if (data.status === 'paid') {
+        stopPolling();
+        closeModal('stkModal');
+        showSuccess(data);
+      } else if (data.status === 'failed') {
+        stopPolling();
+        closeModal('stkModal');
+        toast(data.resultDesc || 'Payment was cancelled or failed.', 'err');
+      }
+    } catch (e) { /* network blip, keep polling */ }
+  }, 3000);
+}
+
+function stopPolling() {
+  if (state.pollInterval) clearInterval(state.pollInterval);
+  state.pollInterval = null;
+}
+
+function updateCounter() {
+  const el = document.getElementById('stkCounter');
+  if (!el) return;
+  const s = Math.floor((Date.now() - state.pollStartedAt) / 1000);
+  el.textContent = `Waiting for confirmation… ${s}s`;
+}
+
+function cancelPayment() {
+  stopPolling();
+  closeModal('stkModal');
+  toast('Cancelled. You can try again any time.');
+}
+
+// ============== SUCCESS RENDER ==============
+function showSuccess(data) {
+  const lookupUrl = `${window.location.origin}/t/${data.id}`;
+  state.lastTicketUrl = lookupUrl;
+
+  if (data.isDonation) {
+    document.getElementById('eticketRender').innerHTML = `
+      <div class="header">
+        <div class="title">Thank you.</div>
+        <div class="sub">Your contribution matters</div>
+      </div>
+      <div style="text-align:center;padding:14px 0;">
+        <div style="color:var(--cream-muted);font-size:13px;margin-bottom:8px;">${escapeHtml(data.tierName)}</div>
+        <div style="font-family:var(--serif);font-size:36px;color:var(--gold);font-style:italic;">${data.amount.toLocaleString()} Bob</div>
+        <div style="color:var(--cream-faint);margin-top:8px;font-size:12px;">Ref: ${data.mpesaReceipt || '—'}</div>
+      </div>
+      <div class="id-strip">${data.id}</div>`;
+  } else {
+    document.getElementById('eticketRender').innerHTML = `
+      <div class="header">
+        <div class="title">Breathe Again.</div>
+        <div class="sub">A conversation on mental health • Nairobi</div>
+      </div>
+      <div class="details" style="text-align:center;">
+        <div class="row"><div class="k">Ticket</div><div class="v tier">${escapeHtml(data.tierName)}</div></div>
+        <div class="row"><div class="k">Amount</div><div class="v">${data.amount.toLocaleString()} Bob • ${data.mpesaReceipt || '—'}</div></div>
+        <div class="row" style="margin-top:14px;color:var(--cream-muted);font-size:13px;">A copy has been sent to your email.<br/>Use the QR code on that ticket at the door.</div>
+      </div>
+      <div class="id-strip">${data.id}</div>`;
+  }
+  openModal('successModal');
+}
+
+function viewTicketOnline() {
+  if (state.lastTicketUrl) window.open(state.lastTicketUrl, '_blank');
+}
+
+// ============== UTILS ==============
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function toast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast show ${type}`;
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Cloudflare Tunnel config — save to /home/deploy/.cloudflared/config.yml
+# Replace <TUNNEL-UUID> with the value cloudflared prints when you create the tunnel.
+# Replace breatheagain.co.ke with your actual hostname (must be on a Cloudflare-managed domain).
+
+tunnel: <TUNNEL-UUID>
+credentials-file: /home/deploy/.cloudflared/<TUNNEL-UUID>.json
+
+# Optional: faster failover & better logs
+protocol: http2
+loglevel: info
+
+ingress:
+  # Main public site
+  - hostname: breatheagain.co.ke
+    service: http://localhost:3000
+    originRequest:
+      noTLSVerify: false
+      connectTimeout: 30s
+
+  # www redirect handled by the Node app or Cloudflare Page Rules
+  - hostname: www.breatheagain.co.ke
+    service: http://localhost:3000
+
+  # Catch-all — must be last
+  - service: http_status:404
